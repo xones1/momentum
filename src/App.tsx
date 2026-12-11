@@ -22,6 +22,8 @@ import { HistoryList } from './features/history/HistoryList';
 import { LogDetail } from './features/history/LogDetail';
 import { SettingsPage } from './features/settings/SettingsPage';
 import { RulesPage } from './features/rules/RulesPage';
+import { ImportRoute } from './features/import/ImportPage';
+import { ImportHandoff } from './features/import/ImportHandoff';
 import s from './App.module.css';
 
 export function App() {
@@ -63,7 +65,11 @@ export function App() {
   // damit die App nach dem ersten Aufruf sofort offline verfügbar ist.
   return (
     <>
-      {settings.onboarded ? <MainApp /> : <Onboarding settings={settings} />}
+      {settings.onboarded
+        ? <MainApp />
+        : window.location.hash.startsWith('#/import?')
+          ? <ImportHandoff />
+          : <Onboarding settings={settings} />}
       <UpdatePrompt />
     </>
   );
@@ -89,6 +95,7 @@ function MainApp() {
           <Route path="/history/:logId" element={<LogDetail />} />
           <Route path="/settings" element={<SettingsPage />} />
           <Route path="/rules" element={<RulesPage />} />
+          <Route path="/import" element={<ImportRoute />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
