@@ -1,0 +1,16 @@
+.boot {
+  min-height: 100dvh;
+  background: var(--bg, #0b0b0d);
+}
+
+.main {
+  min-height: 100dvh;
+  padding-bottom: calc(var(--tabbar-h) + var(--safe-bottom) + 32px);
+}
+
+@media (min-width: 700px) {
+  .main {
+    margin-left: 232px;
+    padding-bottom: var(--s6);
+  }
+}

@@ -1,0 +1,123 @@
+/* ───────────── Schwebende Tab-Bar (Referenz: Strava) ───────────── */
+.tabbar {
+  position: fixed;
+  z-index: 40;
+  left: calc(12px + var(--safe-left));
+  right: calc(12px + var(--safe-right));
+  bottom: max(12px, calc(var(--safe-bottom) - 6px));
+  height: var(--tabbar-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--bar-bg);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+}
+
+.tab {
+  flex: 1;
+  height: 54px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border-radius: 999px;
+  color: var(--text-2);
+  text-decoration: none;
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+
+.tabIcon {
+  display: flex;
+  height: 28px;
+  align-items: center;
+}
+
+.tabLabel {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.active {
+  color: var(--accent);
+  background: var(--bar-active);
+}
+
+.active .tabLabel {
+  font-weight: 600;
+}
+
+.center .tabIcon {
+  height: 30px;
+}
+
+@media (min-width: 700px) {
+  .tabbar {
+    display: none;
+  }
+}
+
+/* ───────────── Seitenleiste (iPad/PC) ───────────── */
+.sidebar {
+  display: none;
+}
+
+@media (min-width: 700px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 232px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: calc(var(--safe-top) + 20px) 12px 20px calc(12px + var(--safe-left));
+    background: var(--surface);
+    border-right: 1px solid var(--line);
+    z-index: 30;
+  }
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px 20px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.brand img {
+  border-radius: 7px;
+}
+
+.sideItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  color: var(--text);
+  font-weight: 500;
+  transition: background-color var(--dur) var(--ease);
+}
+
+.sideItem:hover {
+  background: var(--surface-2);
+}
+
+.sideActive,
+.sideActive:hover {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent);
+  font-weight: 600;
+}

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+dev-dist/
+*.local
+.DS_Store
+Thumbs.db
+.claude/settings.local.json
+# Persönliche Projektbeschreibung – bleibt nur lokal
+Momentum-Prompt.md

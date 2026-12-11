@@ -1,0 +1,236 @@
+.timeline {
+  background: var(--surface);
+  border-radius: var(--r-card);
+  padding: var(--s3) var(--s3) var(--s3) 0;
+  margin-bottom: var(--s4);
+}
+
+.emptyDay {
+  margin: 0;
+  padding: var(--s2) 0 var(--s2) var(--s4);
+}
+
+.resume {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding: var(--s3) var(--s4);
+  margin-bottom: var(--s4);
+  border-radius: var(--r-card);
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+  text-align: left;
+}
+
+.resumeDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  position: relative;
+  flex-shrink: 0;
+}
+
+.resumeDot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulse 1.6s ease-out infinite;
+}
+
+.resumeText {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.resumeAction {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.nextCard {
+  background: var(--surface);
+  border-radius: var(--r-card);
+  padding: var(--s4);
+  margin-bottom: var(--s4);
+  border-left: 4px solid var(--cat, transparent);
+}
+
+.nextLabel {
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  color: var(--text-2);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: var(--s3);
+}
+
+.nextMain {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  margin-bottom: var(--s4);
+}
+
+.nextText {
+  min-width: 0;
+}
+
+.nextName {
+  margin: 0 0 2px;
+  font-size: var(--fs-title);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.minimalHint {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  padding: var(--s2) 0 var(--s3);
+  margin: calc(-1 * var(--s2)) 0 var(--s3);
+  border-bottom: 1px solid var(--line);
+  font-size: var(--fs-sub);
+}
+
+.notice {
+  background: var(--surface);
+  border-radius: var(--r-card);
+  padding: var(--s3) var(--s4);
+  margin-bottom: var(--s4);
+}
+
+.notice p {
+  margin: 0 0 var(--s2);
+}
+
+.noticeActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--s2);
+}
+
+.stats {
+  padding: var(--s2) var(--s1);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+
+.weekLine {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--fs-sub);
+}
+
+.weekLine span:first-child {
+  color: var(--text-2);
+}
+
+.weekLine span:last-child {
+  font-weight: 600;
+}
+
+.streak {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-sub);
+  color: var(--text-2);
+}
+
+.streakIcon {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.intro {
+  font-size: var(--fs-caption);
+  color: var(--text-2);
+}
+
+.pause {
+  margin: 0;
+  color: var(--text-2);
+}
+
+/* ───────────── Gewohnheiten (außerhalb der Quote) ───────────── */
+.habits {
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--s2);
+  padding: 0 var(--s1);
+}
+
+.habitsTitle {
+  font-size: var(--fs-caption);
+  color: var(--text-3);
+  padding-bottom: 2px;
+}
+
+.habitRow {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  min-height: 36px;
+  padding: 4px 0;
+  font-size: var(--fs-sub);
+  color: var(--text-2);
+  text-align: left;
+}
+.habitRow:disabled { cursor: default; }
+
+.habitName {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.habitDots {
+  display: flex;
+  gap: 5px;
+}
+
+.habitDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--cat);
+  opacity: 0.55;
+}
+.habitDotDone {
+  background: var(--cat);
+  opacity: 1;
+}
+.habitDotNone {
+  box-shadow: inset 0 0 0 1.5px var(--line);
+  opacity: 1;
+}
+.habitDotToday {
+  opacity: 1;
+  outline: 1.5px solid var(--text-3);
+  outline-offset: 1.5px;
+}
+
+.habitCount {
+  min-width: 30px;
+  text-align: right;
+  color: var(--text);
+}
+
+.rulesLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: var(--s5);
+  padding: var(--s2) var(--s1);
+  font-size: var(--fs-sub);
+  color: var(--text-2);
+}

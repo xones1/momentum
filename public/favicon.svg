@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Momentum: abstraktes, nach vorn gerichtetes "M" als Bewegungsbogen -->
+  <rect width="512" height="512" rx="112" fill="#0B0B0D"/>
+  <path d="M104 352 C 138 226, 170 168, 196 168 C 226 168, 222 300, 256 300 C 290 300, 300 168, 336 168 C 364 168, 384 220, 404 292"
+        fill="none" stroke="#FF5A1F" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M378 254 L 412 300 L 362 314" fill="none" stroke="#FF5A1F" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

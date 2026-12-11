@@ -1,0 +1,199 @@
+.grid {
+  --gutter: 44px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.gutter {
+  width: var(--gutter);
+  flex-shrink: 0;
+  position: relative;
+}
+
+.dayHeader {
+  display: flex;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 6px;
+}
+
+.dayHead {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 0;
+  border-radius: 10px;
+}
+
+.dayName {
+  font-size: 11px;
+  color: var(--text-2);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.dayNum {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.isToday .dayNum {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.isToday .dayName {
+  color: var(--accent);
+}
+
+.allDayRow {
+  display: flex;
+  border-bottom: 1px solid var(--line);
+  min-height: 36px;
+}
+
+.allDayLabel {
+  font-size: 10px;
+  color: var(--text-3);
+  line-height: 1.2;
+  padding: 7px 6px 0 2px;
+  text-align: right;
+  /* „ganztägig“ passt nicht in 44 px: sauber trennen statt abschneiden */
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+
+.allDayCell {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 4px 2px;
+  border-radius: 8px;
+  transition: background-color var(--dur);
+}
+
+.scroll {
+  position: relative;
+}
+
+.body {
+  position: relative;
+  display: flex;
+}
+
+.hourLabel {
+  position: absolute;
+  right: 8px;
+  transform: translateY(-50%);
+  font-size: 11px;
+  color: var(--text-3);
+}
+
+.col {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  border-left: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
+  transition: background-color var(--dur);
+  touch-action: pan-y;
+}
+
+.over {
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+}
+
+.hourLine {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: color-mix(in srgb, var(--line) 55%, transparent);
+  pointer-events: none;
+}
+
+.placed {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.fill {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.fill > * {
+  flex: 1;
+}
+
+.resize {
+  position: absolute;
+  left: 20%;
+  right: 20%;
+  bottom: -3px;
+  height: 10px;
+  cursor: ns-resize;
+  touch-action: none;
+  z-index: 2;
+}
+
+.resize::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 4px;
+  width: 24px;
+  height: 3px;
+  margin-left: -12px;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: 0;
+  transition: opacity var(--dur);
+}
+
+@media (hover: hover) {
+  .placed:hover .resize::after {
+    opacity: 0.45;
+  }
+}
+
+.now {
+  position: absolute;
+  left: -4px;
+  right: 0;
+  height: 2px;
+  background: var(--accent);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.now::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: -4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.overlay {
+  cursor: grabbing;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  border-radius: var(--r-entry);
+}

@@ -1,0 +1,289 @@
+/* ───────────── Übersicht ───────────── */
+.activeBanner {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  margin-top: var(--s4);
+  padding: var(--s3) var(--s4);
+  border-radius: var(--r-card);
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+  text-align: left;
+}
+
+.activeBanner > span:first-child {
+  display: flex;
+  flex-direction: column;
+}
+
+.activeAction {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.todayGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: var(--s3);
+}
+
+.todayCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: var(--s4);
+  min-height: 150px;
+  border-radius: var(--r-card);
+  background: var(--surface);
+  border-top: 3px solid var(--cat);
+  text-align: left;
+  transition: transform 120ms var(--ease), background-color var(--dur);
+}
+
+.todayCard:active {
+  transform: scale(0.98);
+}
+
+@media (hover: hover) {
+  .todayCard:hover {
+    background: var(--surface-2);
+  }
+}
+
+.todayName {
+  font-size: var(--fs-headline);
+  font-weight: 600;
+  margin-top: 4px;
+  line-height: 1.25;
+}
+
+.todayStatus {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--fs-sub);
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.weekList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+
+.weekEntry {
+  min-height: 48px;
+  padding: 8px 12px;
+  font-size: var(--fs-sub);
+  align-items: center;
+}
+
+.catGroup {
+  margin-bottom: var(--s4);
+}
+
+.catTitle {
+  font-size: var(--fs-sub);
+  font-weight: 600;
+  margin: 0 0 var(--s2) var(--s1);
+}
+
+/* ───────────── Infoseite ───────────── */
+.infoMeta {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  color: var(--text-2);
+  margin-bottom: var(--s3);
+}
+
+.metaDot {
+  color: var(--text-3);
+}
+
+.infoDesc {
+  margin: 0 0 var(--s4);
+  color: var(--text);
+}
+
+.levelRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  margin-top: var(--s4);
+  padding: var(--s3) var(--s2) var(--s3) var(--s4);
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+
+.levelTitle {
+  font-weight: 600;
+}
+
+.levelBtns {
+  display: flex;
+}
+
+.equipLine {
+  margin: var(--s4) 0 0;
+  font-size: var(--fs-sub);
+  color: var(--text-2);
+}
+
+.equipLine strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.blocks {
+  margin-top: var(--s4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+}
+
+.blockHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s2);
+  margin: 0 var(--s1) var(--s2);
+}
+
+.blockTitle {
+  font-weight: 600;
+}
+
+.blockType {
+  font-size: var(--fs-caption);
+  color: var(--text-2);
+}
+
+.blockItems {
+  background: var(--surface);
+  border-radius: var(--r-card);
+  overflow: hidden;
+}
+
+.linked {
+  border-left: 3px solid var(--cat);
+}
+
+.item + .item {
+  border-top: 1px solid var(--line);
+}
+
+.itemHead {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  min-height: 56px;
+  padding: 10px var(--s4);
+  text-align: left;
+}
+
+.itemHead:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.itemMain {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.itemName {
+  font-weight: 500;
+}
+
+.optional {
+  color: var(--text-2);
+  font-weight: 400;
+}
+
+.chev {
+  color: var(--text-3);
+  transition: transform var(--dur) var(--ease);
+  flex-shrink: 0;
+}
+
+.chevOpen {
+  transform: rotate(180deg);
+}
+
+.tipsBox {
+  margin-top: var(--s4);
+  padding: var(--s3) var(--s4);
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+
+.guidedRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  margin-top: var(--s4);
+  padding: var(--s3) var(--s4);
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+
+.startBar {
+  position: sticky;
+  bottom: calc(var(--tabbar-h) + max(12px, var(--safe-bottom)) + 12px);
+  margin-top: var(--s5);
+  z-index: 2;
+}
+
+@media (min-width: 700px) {
+  .startBar {
+    bottom: var(--s4);
+  }
+}
+
+/* ───────────── Übungsdetails ───────────── */
+.exDetails {
+  padding: 0 var(--s4) var(--s4);
+  font-size: var(--fs-sub);
+}
+
+.exCue {
+  margin: 0 0 var(--s3);
+}
+
+.exLabel {
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  color: var(--text-2);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: var(--s3) 0 var(--s1);
+}
+
+.exList {
+  margin: 0;
+  padding-left: 1.1em;
+}
+
+.exList li + li {
+  margin-top: 4px;
+}
+
+.exText {
+  margin: 0;
+}

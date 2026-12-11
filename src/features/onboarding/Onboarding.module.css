@@ -1,0 +1,61 @@
+.wrap {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--safe-top) + 24px) calc(var(--safe-right) + 20px) calc(var(--safe-bottom) + 24px) calc(var(--safe-left) + 20px);
+}
+
+.card {
+  width: 100%;
+  max-width: 460px;
+}
+
+.step {
+  font-size: var(--fs-caption);
+  color: var(--text-2);
+  margin-bottom: var(--s5);
+}
+
+.logo {
+  border-radius: 18px;
+  margin-bottom: var(--s5);
+  display: block;
+}
+
+.title {
+  font-size: var(--fs-large);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin: 0 0 var(--s2);
+}
+
+.tagline {
+  color: var(--accent);
+  font-weight: 600;
+  margin: 0 0 var(--s4);
+}
+
+.text {
+  color: var(--text-2);
+  margin: 0 0 var(--s5);
+}
+
+.actions {
+  display: flex;
+  gap: var(--s3);
+  margin-top: var(--s6);
+}
+
+.timeCell {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+}
+
+.timeInput {
+  width: 108px;
+  min-height: 36px;
+  padding: 4px 8px;
+}

@@ -1,0 +1,66 @@
+.seg {
+  min-width: 180px;
+  max-width: 260px;
+  flex: 1;
+}
+
+.swatches {
+  display: flex;
+  gap: 8px;
+}
+
+.swatch {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  box-shadow: inset 0 0 0 2px var(--surface);
+}
+
+.swatchActive {
+  border-color: var(--text);
+}
+
+.color {
+  width: 40px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  cursor: pointer;
+}
+
+.color::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.color::-webkit-color-swatch {
+  border: 0;
+  border-radius: 8px;
+}
+
+.timeCell {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+}
+
+.timeInput {
+  width: 108px;
+  min-height: 36px;
+  padding: 4px 8px;
+}
+
+.tagline {
+  text-align: center;
+  color: var(--text-3);
+  font-size: var(--fs-caption);
+  margin: var(--s5) 0;
+}
+
+@media (max-width: 420px) {
+  .seg {
+    min-width: 150px;
+  }
+}

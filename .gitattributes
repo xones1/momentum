@@ -1,0 +1,3 @@
+# Einheitliche Zeilenenden (LF) auf allen Geräten
+* text=auto eol=lf
+*.png binary

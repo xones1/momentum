@@ -1,0 +1,71 @@
+.rules {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: rule;
+  background: var(--surface);
+  border-radius: var(--r-card);
+}
+
+.rules > li {
+  counter-increment: rule;
+  position: relative;
+  padding: var(--s4) var(--s4) var(--s4) 52px;
+}
+
+.rules > li + li {
+  border-top: 1px solid var(--line);
+}
+
+.rules > li::before {
+  content: counter(rule);
+  position: absolute;
+  left: var(--s4);
+  top: var(--s4);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.priorities {
+  list-style: none;
+  margin: var(--s3) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.priorities li {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  color: var(--text-2);
+}
+
+.rank {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.text {
+  color: var(--text-2);
+  margin: 0;
+}

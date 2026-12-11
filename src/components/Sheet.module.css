@@ -1,0 +1,94 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: var(--overlay);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  animation: fade-in var(--dur) var(--ease);
+}
+
+.sheet {
+  width: 100%;
+  max-height: calc(100dvh - var(--safe-top) - 24px);
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border-radius: 16px 16px 0 0;
+  padding-bottom: var(--safe-bottom);
+  animation: sheet-up 260ms var(--ease);
+  outline: none;
+}
+
+.grabber {
+  width: 36px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--surface-3);
+  margin: 6px auto 0;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding: var(--s2) var(--s3) var(--s2) var(--s4);
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--fs-headline);
+  font-weight: 600;
+}
+
+.close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-2);
+  color: var(--text-2);
+  flex-shrink: 0;
+}
+
+.body {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--s2) var(--s4) var(--s4);
+  -webkit-overflow-scrolling: touch;
+}
+
+.footer {
+  padding: var(--s3) var(--s4) var(--s4);
+  border-top: 1px solid var(--line);
+  display: flex;
+  gap: var(--s3);
+}
+
+@media (min-width: 700px) {
+  .backdrop {
+    align-items: center;
+    padding: 24px;
+  }
+  .sheet {
+    max-width: 520px;
+    max-height: min(86vh, 860px);
+    border-radius: 16px;
+    padding-bottom: 0;
+    animation: dialog-in var(--dur) var(--ease);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.4);
+  }
+  .large {
+    max-width: 680px;
+  }
+  .grabber {
+    display: none;
+  }
+  .head {
+    padding-top: var(--s3);
+  }
+}

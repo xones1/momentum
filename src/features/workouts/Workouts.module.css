@@ -1,0 +1,177 @@
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  margin-bottom: var(--s4);
+}
+
+.error {
+  margin: calc(-1 * var(--s2)) 0 0;
+  color: var(--accent);
+  font-size: var(--fs-caption);
+}
+
+.levelPick {
+  margin-top: var(--s5);
+}
+
+.versionTabs {
+  margin: var(--s5) 0 var(--s3);
+}
+
+.deriveRow {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  flex-wrap: wrap;
+  margin-bottom: var(--s3);
+}
+
+.blocks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+
+.blockCard {
+  background: var(--surface);
+  border-radius: var(--r-card);
+  padding: var(--s3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+
+.blockTop {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+}
+
+.blockTitleInput {
+  flex: 1;
+  font-weight: 600;
+  min-height: 40px;
+}
+
+.handle {
+  width: 32px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-3);
+  cursor: grab;
+  touch-action: none;
+  flex-shrink: 0;
+}
+
+.blockMeta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+
+.roundsRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--fs-sub);
+}
+
+.itemList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.itemCard {
+  border-radius: 10px;
+  background: var(--surface-2);
+}
+
+.itemTop {
+  display: flex;
+  align-items: center;
+}
+
+.itemSummary {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 52px;
+  padding: 6px 12px 6px 0;
+  text-align: left;
+}
+
+.itemSummaryText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.itemName {
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chev {
+  color: var(--text-3);
+  transition: transform var(--dur);
+}
+
+.chevOpen {
+  color: var(--text-3);
+  transform: rotate(180deg);
+  transition: transform var(--dur);
+}
+
+.itemBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  padding: 0 var(--s3) var(--s3);
+}
+
+.itemGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: var(--s2);
+}
+
+.numField {
+  display: flex;
+  flex-direction: column;
+}
+
+.switchRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--fs-sub);
+}
+
+.addItem {
+  display: flex;
+  gap: var(--s2);
+  flex-wrap: wrap;
+}
+
+.addBlock {
+  margin-top: var(--s4);
+}
+
+.addBlockBtns {
+  display: flex;
+  gap: var(--s2);
+  flex-wrap: wrap;
+}
+
+.actions {
+  margin-top: var(--s6);
+}
