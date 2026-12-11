@@ -15,7 +15,7 @@ import { todayISO } from '../../lib/dates';
 import { saveLogRating } from '../../lib/actions';
 import {
   applyImport, DEFAULT_IMPORT_WORKOUT, findDuplicate, hashParams, matchSessions, parseDistance, parseDuration,
-  parseImportParams, toMetrics, type HealthImport, type ImportType,
+  parseImportParams, parseShortcutText, toMetrics, type HealthImport, type ImportType,
 } from '../../lib/healthImport';
 import { fmtClock, fmtDistance, fmtLongDay, fmtPace, workoutName } from '../../lib/format';
 import type { Rating, WorkoutLog } from '../../lib/types';
@@ -39,6 +39,10 @@ export async function importFromClipboard(): Promise<string | null> {
   } catch {
     return null;
   }
+  // Rohdaten des einfachen Kurzbefehls („Momentum Lauf“ + Health-Werte)
+  const raw = parseShortcutText(text);
+  if (raw) return raw.has('distanceM') ? `?${raw.toString()}` : null;
+  // Fertiger Import-Link (ausführlicher Kurzbefehl)
   const i = text.indexOf('import?');
   const query = i >= 0 ? text.slice(i + 'import?'.length) : /(^|[?&])type=/.test(text) ? text.replace(/^\?/, '') : null;
   if (!query) return null;

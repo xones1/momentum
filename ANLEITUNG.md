@@ -182,130 +182,93 @@ Fehlermeldungen:
 
 ## 9. Apple-Health-Import per Kurzbefehl
 
-Web-Apps haben keinen Zugriff auf Apple Health. Der Umweg führt über die **Kurzbefehle-App**: Ein Kurzbefehl liest die Werte deines Laufs bzw. Schwimmens aus Health, baut daraus einen Import-Link und legt ihn in die **Zwischenablage**. In Momentum tippst du dann auf **Aus Kurzbefehl einfügen**, prüfst die Werte und tippst auf **Übernehmen**.
+Web-Apps haben keinen Zugriff auf Apple Health. Der Umweg führt über die **Kurzbefehle-App**. Ein kleiner Kurzbefehl kopiert die heutigen Distanzwerte aus Health in die Zwischenablage. **Momentum macht den Rest:** Es erkennt darin den Lauf (auch zwischen Spaziergängen des Tages), berechnet Strecke, Dauer, Pace und Durchschnittspuls und schlägt das passende Training vor.
 
-### 9.1 Was geht und was nicht (ehrlich)
+**Warum kein fertiger Download?** Seit iOS 15 lassen sich Kurzbefehl-Dateien nur importieren, wenn sie auf einem Mac signiert wurden. Ohne Mac legst du den Kurzbefehl einmal selbst an. Das sind nur **3 Aktionen** (plus 1 für den Puls) und dauert etwa 5 Minuten. Danach kannst du ihn per iCloud-Link auf weitere Geräte holen (9.6).
 
-- **Geht zuverlässig:** Kurzbefehle können **Health-Samples** lesen (z. B. „Gehen + Laufen (Distanz)“, „Schwimmdistanz“, „Herzfrequenz“), nach Datum und **Quelle** (App) filtern und daraus Summe bzw. Durchschnitt berechnen. Strava, adidas Running und die Apple Watch schreiben ihre Läufe als solche Samples nach Health.
-- **Geht nicht zuverlässig:** Ein ganzes **Workout** (mit Gesamtdauer, Durchschnittspuls) direkt auszulesen, unterstützt die Kurzbefehle-App je nach iOS-Version nicht oder nur eingeschränkt. Deshalb rekonstruiert der Kurzbefehl das Training aus den Samples: Startzeit des ersten und Endzeit des letzten Distanz-Samples, Summe der Distanz, Durchschnittspuls in diesem Zeitfenster. Pausen mitten im Lauf zählen dadurch zur Dauer.
-- **Link öffnet Safari statt der App:** iOS öffnet Web-Links in Safari, nicht in der Home-Bildschirm-App. Safari und die installierte App haben **getrennte Speicher**. Darum ist der empfohlene Weg die **Zwischenablage**. Öffnest du den Link trotzdem in Safari, zeigt Momentum dort einen Hinweis und du gehst wie unten beschrieben über die Zwischenablage.
-- Alle Werte kannst du vor dem Übernehmen in Momentum **prüfen und ändern**. Ein zweiter Import desselben Laufs wird als Duplikat erkannt.
+### 9.1 So setzt du eine Variable mit Eigenschaft ein (einmal lesen)
 
-> Ich konnte den Kurzbefehl nicht selbst auf einem iPhone testen. Die Aktionsnamen unten entsprechen der deutschen Kurzbefehle-App (iOS 17/18); in neueren Versionen können sie leicht anders heißen. Wenn etwas nicht passt, gib mir Bescheid, was du siehst.
+Im Text-Baustein (Aktion 2) brauchst du viermal dieselbe Variable, jeweils mit einer anderen **Eigenschaft**:
+
+1. In das Textfeld tippen, damit die Tastatur erscheint.
+2. In der Leiste über der Tastatur auf **Health-Samples** tippen. Es erscheint ein blauer Baustein im Text.
+3. Auf diesen **blauen Baustein** tippen. Es öffnet sich eine Liste mit Eigenschaften (Typ, Wert, Einheit, Startdatum, Enddatum, …). Die gewünschte antippen. Der Baustein heißt danach z. B. „Startdatum“.
 
 ### 9.2 Kurzbefehl „Momentum Lauf“ anlegen
 
-Öffne die **Kurzbefehle**-App → Tab **Kurzbefehle** → oben rechts **+**. Oben auf den Namen tippen → **Umbenennen** → `Momentum Lauf`. Dann die folgenden Aktionen über das Suchfeld **„Aktion suchen“** unten hinzufügen, in genau dieser Reihenfolge. Blaue Felder in einer Aktion sind antippbar.
+Kurzbefehle-App → Tab **Kurzbefehle** → oben rechts **+**. Oben auf den Namen tippen → **Umbenennen** → `Momentum Lauf`. Aktionen fügst du über das Suchfeld **„Aktion suchen“** unten hinzu.
 
-**Aktion 1 – Health-Samples suchen** (Suchbegriff: „Health-Samples“)
+**Aktion 1: „Health-Samples suchen“**
 
-- Tippe auf **Samples** und wähle als Typ **Gehen + Laufen (Distanz)**.
-- **Filter hinzufügen** → **Startdatum** → **ist heute**.
-- Noch einmal **Filter hinzufügen** → **Quelle** → **ist** → die App, mit der du läufst (z. B. **Strava** oder **adidas Running**). *Wichtig:* Ohne diesen Filter würden auch alle Schritte des Tages vom iPhone mitgezählt. Wenn du mit der **Apple Watch** aufzeichnest, siehe 9.4.
-- **Sortieren nach:** **Startdatum**, **Reihenfolge:** **Älteste zuerst**.
-- **Limit:** aus.
+- Auf das blaue Wort **Samples** (bzw. den Typ) tippen → **Gehen + Laufen (Distanz)** wählen.
+- **Filter hinzufügen** → es erscheint „Startdatum ist heute“. Genau so lassen.
+- Sonst nichts einstellen (kein Limit, keine Sortierung nötig).
 
-**Aktion 2 – Statistik berechnen** (Suchbegriff: „Statistik“)
+**Aktion 2: „Text“**
 
-- Erscheint als „**Summe** von **Health-Samples**“. Falls dort etwas anderes steht: auf das blaue Feld tippen und **Summe** bzw. die Variable **Health-Samples** aus Aktion 1 wählen.
-- Das Ergebnis heißt **Statistiken**. Tippe es an → **Umbenennen** → `Distanz`.
-
-**Aktion 3 – Objekt aus Liste abrufen**
-
-- „**Erstes Objekt** aus **Health-Samples**“ (Variable aus Aktion 1).
-
-**Aktion 4 – Details von Health-Samples abrufen**
-
-- „**Startdatum** von **Objekt aus Liste**“.
-
-**Aktion 5 – Datum formatieren**
-
-- Eingabe: **Startdatum** (aus Aktion 4).
-- **Datumsformat:** **ISO 8601**, **Zeit einschließen** einschalten.
-
-**Aktion 6 – URL codieren** (Suchbegriff: „URL codieren“)
-
-- Eingabe: **Formatiertes Datum** (aus Aktion 5), Modus **Codieren**.
-- Danach auf das Ergebnis tippen → **Umbenennen** → `Start`. (Das Codieren ist nötig, weil das „+“ der Zeitzone sonst verloren geht.)
-
-**Aktion 7 – Objekt aus Liste abrufen**
-
-- „**Letztes Objekt** aus **Health-Samples**“ (Variable aus Aktion 1).
-
-**Aktion 8 – Details von Health-Samples abrufen**
-
-- „**Enddatum** von **Objekt aus Liste**“ (das aus Aktion 7).
-
-**Aktion 9 – Datum formatieren** wie Aktion 5 (ISO 8601, mit Zeit), Eingabe **Enddatum**.
-
-**Aktion 10 – URL codieren** wie Aktion 6, Eingabe das formatierte Datum aus Aktion 9 → Ergebnis umbenennen in `Ende`.
-
-**Aktion 11 – Health-Samples suchen** (Puls)
-
-- Typ **Herzfrequenz**.
-- **Filter hinzufügen** → **Startdatum** → **ist nach** → als Datum die Variable **Startdatum** aus Aktion 4 wählen (Feld lang drücken bzw. **Variable auswählen**).
-- **Filter hinzufügen** → **Enddatum** → **ist vor** → Variable **Enddatum** aus Aktion 8.
-
-**Aktion 12 – Statistik berechnen**
-
-- „**Durchschnitt** von **Health-Samples**“ (die aus Aktion 11).
-
-**Aktion 13 – Runden** (Suchbegriff: „Zahl runden“)
-
-- Eingabe: Ergebnis aus Aktion 12, **Ganze Zahlen** → Ergebnis umbenennen in `Puls`.
-
-**Aktion 14 – Text**
-
-Tippe den folgenden Text ein und setze an den markierten Stellen die Variablen über die Leiste über der Tastatur ein (nicht abtippen):
+Ins Textfeld schreibst du diese fünf Zeilen. Wo `▸ …` steht, setzt du die Variable wie in 9.1 ein und wählst die genannte Eigenschaft:
 
 ```
-https://xones1.github.io/momentum/#/import?type=run&start=[Start]&end=[Ende]&distanceKm=[Distanz]&avgHr=[Puls]&source=health
+Momentum Lauf
+Start: ▸ Startdatum
+Ende: ▸ Enddatum
+Distanz: ▸ Wert
+Einheit: ▸ Einheit
 ```
 
-- `[Start]`, `[Ende]`, `[Puls]` = die umbenannten Variablen.
-- `[Distanz]` = die Distanzsumme aus Aktion 2. Momentum erwartet hier **Kilometer**. Zeigt Health deine Distanzen in Meilen an, ersetze `distanceKm=` durch `distance=` und hänge im Text direkt dahinter ` mi` an (also `distance=[Distanz] mi`).
+Die Wörter vor dem Doppelpunkt müssen so dastehen. Leerzeichen, Groß- und Kleinschreibung sind egal.
 
-**Aktion 15 – In Zwischenablage kopieren**
+**Aktion 3: „In Zwischenablage kopieren“**
 
-- Eingabe: **Text** (aus Aktion 14).
+- Wird automatisch mit **Text** verbunden. Fertig.
 
-**Aktion 16 – Mitteilung anzeigen** (optional)
+Oben rechts **Fertig**. Beim ersten Ausführen fragt iOS nach dem Zugriff auf Health-Daten → **Erlauben**.
 
-- Text: `Lauf kopiert – Momentum öffnen und „Aus Kurzbefehl einfügen“ tippen.`
+### 9.3 Puls ergänzen (optional, empfohlen mit Apple Watch)
 
-Oben rechts **Fertig**. Beim ersten Ausführen fragt iOS, ob der Kurzbefehl auf Health-Daten zugreifen darf → **Erlauben** (für Gehen + Laufen und Herzfrequenz).
+1. Eine **zweite** Aktion **„Health-Samples suchen“** hinzufügen und sie **ganz nach oben** ziehen (über Aktion 1). Typ **Herzfrequenz**, **Filter hinzufügen** → „Startdatum ist heute“.
+2. Im **Text** zwei Zeilen anhängen:
 
-### 9.3 Variante „Momentum Schwimmen“
+```
+Puls-Zeit: ▸ Startdatum
+Puls: ▸ Wert
+```
 
-Kurzbefehl „Momentum Lauf“ lange drücken → **Duplizieren** → umbenennen in `Momentum Schwimmen`. Dann ändern:
+Wichtig: Hier muss die Variable aus der **Herzfrequenz**-Suche stehen. Dazu in der Leiste über der Tastatur auf **Variable auswählen** tippen und dann oben im Kurzbefehl auf das blaue **Health-Samples** der Herzfrequenz-Aktion tippen. Danach wie gewohnt die Eigenschaft wählen.
 
-- **Aktion 1:** Typ **Schwimmdistanz**; Quelle = die App bzw. Uhr, mit der du schwimmst.
-- **Aktion 14:** `type=run` → `type=swim` und `distanceKm=` → `distanceM=`, weil Health Schwimmstrecken in **Metern** liefert. Zeigt dein Health Yards an, nimm stattdessen `distance=[Distanz] yd`; Momentum rechnet in Meter um.
+Momentum nimmt nur die Pulswerte aus dem Zeitfenster des Laufs.
 
-Puls beim Schwimmen ist oft lückenhaft; fehlt er, bleibt das Feld in Momentum einfach leer.
+### 9.4 Variante „Momentum Schwimmen“
 
-### 9.4 Apple Watch als Quelle
+Kurzbefehl „Momentum Lauf“ lange drücken → **Duplizieren** → umbenennen in `Momentum Schwimmen`. Dann nur zwei Dinge ändern:
 
-Die Apple Watch schreibt **den ganzen Tag** Gehen-Distanzen nach Health, nicht nur während des Laufs. Ein Filter „Quelle ist Apple Watch“ würde deshalb auch Spaziergänge mitzählen. Zwei Möglichkeiten:
-
-1. **Zeitfenster abfragen:** Vor Aktion 1 die Aktion **Nach Eingabe fragen** einfügen (Eingabetyp **Datum und Uhrzeit**, Frage: `Wann bist du losgelaufen?`), danach noch einmal für `Wann warst du fertig?`. In Aktion 1 statt „Startdatum ist heute“ die Filter **Startdatum ist nach [Eingabe 1]** und **Enddatum ist vor [Eingabe 2]** setzen.
-2. Den Lauf zusätzlich mit **Strava** aufzeichnen bzw. Strava mit Health verbinden und Strava als Quelle filtern.
+- In der Distanz-Suche den Typ auf **Schwimmdistanz** stellen.
+- Im Text die erste Zeile auf `Momentum Schwimmen` ändern.
 
 ### 9.5 Ablauf nach dem Training
 
-1. Kurzbefehl starten (Home-Bildschirm, Widget, Action-Taste oder „Hey Siri, Momentum Lauf“).
-2. Momentum vom Home-Bildschirm öffnen → **Verlauf** → **+** (oben rechts) → **Aus Kurzbefehl einfügen**. Beim ersten Mal fragt iOS, ob Momentum die Zwischenablage lesen darf → **Einfügen erlauben**.
-3. Momentum zeigt Distanz, Dauer, Pace und Puls an und schlägt das passende geplante Training des Tages vor. Werte prüfen → **Übernehmen** → kurz bewerten. Fertig.
+1. Kurzbefehl starten (Home-Bildschirm, Widget, Action-Taste oder „Hey Siri, Momentum Lauf“). Er läuft in einer Sekunde durch.
+2. Momentum öffnen → **Verlauf** → **+** (oben rechts) → **Aus Kurzbefehl einfügen**. Beim ersten Mal fragt iOS, ob Momentum die Zwischenablage lesen darf → **Einfügen erlauben**.
+3. Werte prüfen → **Übernehmen** → kurz bewerten. Fertig.
 
-**Nur wenn du Momentum in Safari statt als Home-Bildschirm-App nutzt:** Am Ende des Kurzbefehls zusätzlich die Aktionen **URL** (Eingabe: Text aus Aktion 14) und **URLs öffnen** anfügen. Dann öffnet sich der Import direkt.
+Was Momentum dabei macht:
 
-### 9.6 Kurzbefehl schneller erreichbar machen
+- Es teilt die Werte des Tages in zusammenhängende Abschnitte (Lücke über 6 Minuten = neuer Abschnitt, beim Schwimmen 10 Minuten) und nimmt den **Abschnitt mit der längsten Strecke**. Weg zur Arbeit oder Spaziergänge stören dadurch nicht. Ob die Werte von iPhone, Apple Watch, Strava oder adidas Running kommen, ist egal.
+- Die Dauer ist die Zeit vom ersten bis zum letzten Wert des Abschnitts, auf die Minute genau. Pausen mitten im Lauf zählen mit.
+- Liefen zwei Trainings am selben Tag, wird das längere erkannt. Das andere trägst du dann über **+** von Hand ein oder korrigierst die Werte vor dem Übernehmen.
+- Derselbe Lauf wird nicht doppelt übernommen; Momentum warnt bei einem Duplikat.
 
-- **Home-Bildschirm:** Kurzbefehl öffnen → unten **Teilen**-Symbol → **Zum Home-Bildschirm** → Symbol/Name anpassen → **Hinzufügen**.
-- **Widget:** Home-Bildschirm lange drücken → **Bearbeiten** → **Widget hinzufügen** → **Kurzbefehle** → Größe wählen → im Widget den Kurzbefehl bzw. Ordner auswählen.
+### 9.6 Schneller erreichbar und auf weitere Geräte
+
+- **Home-Bildschirm:** Kurzbefehl öffnen → unten **Teilen**-Symbol → **Zum Home-Bildschirm** → **Hinzufügen**.
+- **Widget:** Home-Bildschirm lange drücken → **Bearbeiten** → **Widget hinzufügen** → **Kurzbefehle** → im Widget den Kurzbefehl wählen.
 - **Action-Taste** (iPhone 15 Pro und neuer): **Einstellungen → Action-Taste** → zu **Kurzbefehl** wischen → **Kurzbefehl auswählen** → „Momentum Lauf“.
-- **Automatisch nach dem Watch-Training** (optional): Kurzbefehle-App → **Automation** → **+** → **Apple Watch-Training** (falls angeboten) → **Endet** → **Sofort ausführen** → Kurzbefehl „Momentum Lauf“. Danach liegt der Link bereits in der Zwischenablage, wenn du Momentum öffnest.
+- **Automatisch nach dem Watch-Training** (optional): Kurzbefehle-App → **Automation** → **+** → **Apple Watch-Training** (falls angeboten) → **Endet** → **Sofort ausführen** → „Momentum Lauf“. Dann liegen die Werte schon in der Zwischenablage, wenn du Momentum öffnest.
+- **iCloud-Link:** Kurzbefehl → **Teilen** → **iCloud-Link kopieren**. Mit diesem Link lässt er sich auf jedem anderen iPhone mit einem Tipp hinzufügen. Er enthält nur die Aktionen, keine Gesundheitsdaten.
 
-### 9.7 Kurzbefehl per iCloud-Link weitergeben
+### 9.7 Ehrlich: Grenzen
 
-Ein fertiger Kurzbefehl lässt sich über **Teilen → iCloud-Link kopieren** als Link speichern (z. B. für ein zweites iPhone). Der Link enthält keine Gesundheitsdaten, nur die Aktionen. Beim Importieren fragt iOS die Health-Berechtigungen neu ab; prüfe danach in Aktion 1 den Quellen-Filter.
+- Ich konnte den Kurzbefehl nicht selbst auf einem iPhone testen. Die Bezeichnungen entsprechen der deutschen Kurzbefehle-App; in neueren iOS-Versionen können sie leicht abweichen. Wenn Momentum nach dem Einfügen „nichts gefunden“ meldet oder Werte unplausibel sind, schick mir den Text aus der Zwischenablage (der enthält nur Uhrzeiten und Strecken, keinen Token).
+- Ein komplettes **Workout** (mit offizieller Dauer und Pausen) kann die Kurzbefehle-App nicht zuverlässig auslesen; deshalb der Weg über die einzelnen Werte.
+- Den Puls schreibt nur die Apple Watch (oder ein gekoppelter Brustgurt) nach Health.
+- Der früher beschriebene ausführliche Kurzbefehl mit Import-Link funktioniert weiterhin, ist aber nicht mehr nötig.

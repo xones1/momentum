@@ -147,6 +147,149 @@ export function parseImportParams(params: URLSearchParams, now = new Date()): Pa
   };
 }
 
+/* ------------------------------------------------------------------------- *
+ * Rohdaten-Format des einfachen Kurzbefehls (nur 3 Aktionen):
+ *
+ *   Momentum Lauf
+ *   Start: <Startdaten aller Distanz-Samples, eine pro Zeile>
+ *   Ende: <Enddaten>
+ *   Distanz: <Werte>
+ *   Einheit: <Einheiten>
+ *   Puls-Zeit: <Startdaten der Herzfrequenz-Samples>   (optional)
+ *   Puls: <Werte>                                     (optional)
+ *
+ * Die App sucht darin den zusammenhängenden Block mit der größten Strecke
+ * (= das Training), berechnet Dauer/Distanz und mittelt den Puls in diesem Fenster.
+ * ------------------------------------------------------------------------- */
+
+const MONTHS: Record<string, number> = {
+  jan: 0, feb: 1, mär: 2, mrz: 2, mar: 2, apr: 3, mai: 4, may: 4, jun: 5, jul: 6, aug: 7,
+  sep: 8, okt: 9, oct: 9, nov: 10, dez: 11, dec: 11,
+};
+
+/** Zeitpunkt aus beliebigem Kurzbefehl-Datumsformat (DE/EN, kurz/mittel/lang, ISO). */
+export function parseLooseDate(raw: string, now = new Date()): Date | undefined {
+  const s = raw.trim();
+  if (!s) return undefined;
+  if (/^\d{4}-\d{2}-\d{2}[T ]\d/.test(s)) {
+    const iso = parseDate(s);
+    if (iso) return iso;
+  }
+  const ampm = s.match(/(\d{1,2})[:.](\d{2})(?:[:.](\d{2}))?\s*([ap])\.?\s*m\b\.?/i);
+  const clock = ampm ?? s.match(/(\d{1,2}):(\d{2})(?::(\d{2}))?/);
+  if (!clock) return undefined;
+  let h = Number(clock[1]);
+  if (ampm) {
+    const pm = ampm[4].toLowerCase() === 'p';
+    if (pm && h < 12) h += 12;
+    if (!pm && h === 12) h = 0;
+  }
+  const mi = Number(clock[2]);
+  const sec = Number(clock[3] ?? 0);
+  // Datumsteil: alles vor der Uhrzeit
+  const datePart = s.slice(0, clock.index).toLowerCase();
+  const year = (y: string) => (Number(y) < 100 ? 2000 + Number(y) : Number(y));
+  const at = (y: number, m: number, d: number) => new Date(y, m, d, h, mi, sec);
+  let m: RegExpMatchArray | null;
+  if ((m = datePart.match(/(\d{1,2})\.(\d{1,2})\.(\d{2,4})/))) return at(year(m[3]), Number(m[2]) - 1, Number(m[1]));
+  if ((m = datePart.match(/(\d{1,2})\.?\s*([a-zä]{3})[a-zä]*\.?\s*(\d{4})/)) && MONTHS[m[2]] != null) return at(Number(m[3]), MONTHS[m[2]], Number(m[1]));
+  if ((m = datePart.match(/([a-zä]{3})[a-zä]*\.?\s+(\d{1,2}),?\s+(\d{4})/)) && MONTHS[m[1]] != null) return at(Number(m[3]), MONTHS[m[1]], Number(m[2]));
+  if ((m = datePart.match(/(\d{1,2})\/(\d{1,2})\/(\d{2,4})/))) {
+    // US (M/T) oder UK (T/M): die Variante, die am nächsten am heutigen Tag liegt
+    const y = year(m[3]);
+    const [p, q] = [Number(m[1]), Number(m[2])];
+    const valid = (mon: number, day: number) => mon >= 1 && mon <= 12 && new Date(y, mon - 1, day).getDate() === day;
+    const cands = [valid(p, q) ? at(y, p - 1, q) : null, valid(q, p) ? at(y, q - 1, p) : null].filter((d): d is Date => !!d);
+    const dist = (d: Date) => Math.abs(d.getTime() - now.getTime());
+    return cands.sort((x, z) => dist(x) - dist(z))[0];
+  }
+  const base = new Date(now);
+  if (/gestern|yesterday/.test(datePart)) base.setDate(base.getDate() - 1);
+  return at(base.getFullYear(), base.getMonth(), base.getDate());
+}
+
+type RawKey = 'start' | 'end' | 'dist' | 'unit' | 'hrTime' | 'hr';
+const RAW_LABELS: [RegExp, RawKey][] = [
+  [/^(puls[- ]?zeit(en)?|hr[- ]?times?|heart[- ]?rate[- ]?times?)$/, 'hrTime'],
+  [/^(puls|hr|heart[- ]?rate|herzfrequenz)$/, 'hr'],
+  [/^(start|beginn|startdatum|start[- ]?date)$/, 'start'],
+  [/^(ende|end|enddatum|end[- ]?date)$/, 'end'],
+  [/^(distanz|distance|strecke|wert|werte|value|values)$/, 'dist'],
+  [/^(einheit|einheiten|unit|units)$/, 'unit'],
+];
+
+/**
+ * Wandelt den Rohtext des einfachen Kurzbefehls in Import-Parameter um.
+ * Gibt null zurück, wenn der Text nicht von einem Momentum-Kurzbefehl stammt.
+ */
+export function parseShortcutText(text: string, now = new Date()): URLSearchParams | null {
+  const lines = text.split(/\r?\n/);
+  const head = lines.find((l) => l.trim())?.toLowerCase() ?? '';
+  if (!/momentum/.test(head)) return null;
+  const type: ImportType | undefined = /schwimm|swim/.test(head) ? 'swim' : /lauf|run|jog/.test(head) ? 'run' : undefined;
+  if (!type) return null;
+
+  const cols: Record<RawKey, string[]> = { start: [], end: [], dist: [], unit: [], hrTime: [], hr: [] };
+  let cur: RawKey | undefined;
+  for (const line of lines.slice(lines.findIndex((l) => l.trim()) + 1)) {
+    const lab = line.match(/^\s*([A-Za-zÄÖÜäöü][A-Za-zÄÖÜäöü \-]*?)\s*:\s*(.*)$/);
+    const key = lab ? RAW_LABELS.find(([re]) => re.test(lab[1].toLowerCase()))?.[1] : undefined;
+    if (key) {
+      cur = key;
+      if (lab![2].trim()) cols[key].push(lab![2].trim());
+    } else if (cur && line.trim()) {
+      cols[cur].push(line.trim());
+    }
+  }
+
+  // Distanz-Samples paaren und nach Zeit sortieren
+  type Sample = { s: number; e: number; v: number };
+  const samples: Sample[] = [];
+  for (let i = 0; i < cols.dist.length; i++) {
+    const v = parseNumber(cols.dist[i]);
+    const s = cols.start[i] ? parseLooseDate(cols.start[i], now) : undefined;
+    if (v == null || v <= 0 || !s) continue;
+    const e = cols.end[i] ? parseLooseDate(cols.end[i], now) : undefined;
+    samples.push({ s: s.getTime(), e: Math.max(s.getTime(), e?.getTime() ?? s.getTime()), v });
+  }
+  const params = new URLSearchParams({ type, source: 'health' });
+  if (!samples.length) return params;
+  samples.sort((a, b) => a.s - b.s);
+
+  // In zusammenhängende Blöcke teilen; der Block mit der größten Strecke ist das Training
+  const maxGap = (type === 'swim' ? 10 : 6) * 60_000;
+  const blocks: Sample[][] = [];
+  let lastEnd = -Infinity;
+  for (const smp of samples) {
+    if (smp.s - lastEnd > maxGap) blocks.push([]);
+    blocks[blocks.length - 1].push(smp);
+    lastEnd = Math.max(lastEnd, smp.e);
+  }
+  const sum = (b: Sample[]) => b.reduce((acc, x) => acc + x.v, 0);
+  const best = blocks.reduce((a, b) => (sum(b) > sum(a) ? b : a));
+  const start = best[0].s;
+  const end = Math.max(...best.map((x) => x.e));
+  const total = sum(best);
+
+  const unit = (cols.unit.find((u) => u.trim()) ?? '').toLowerCase().trim();
+  const factor = /^km|kilomet/.test(unit) ? 1000 : /^mi|meile|mile/.test(unit) ? 1609.344 : /^yd|yard/.test(unit) ? 0.9144
+    : /^ft|fu(ß|ss)|feet|foot/.test(unit) ? 0.3048 : /^m\b|^m$|met/.test(unit) ? 1 : type === 'run' && total < 100 ? 1000 : 1;
+  params.set('start', new Date(start).toISOString());
+  if (end > start) params.set('end', new Date(end).toISOString());
+  params.set('distanceM', String(Math.round(total * factor)));
+
+  // Puls: Durchschnitt der Herzfrequenz-Samples im Trainingsfenster
+  const hrVals: number[] = [];
+  for (let i = 0; i < cols.hr.length; i++) {
+    const t = cols.hrTime[i] ? parseLooseDate(cols.hrTime[i], now)?.getTime() : undefined;
+    const v = parseNumber(cols.hr[i]);
+    if (t == null || v == null) continue;
+    if (t >= start - 60_000 && t <= end + 60_000) hrVals.push(v);
+  }
+  if (hrVals.length) params.set('avgHr', String(Math.round(hrVals.reduce((a, b) => a + b, 0) / hrVals.length)));
+  return params;
+}
+
 /** Kurzbefehl-Werte ohne Typ-Präfix (Hash-Teil nach „?“) aus der aktuellen URL. */
 export function hashParams(hash: string): URLSearchParams {
   const i = hash.indexOf('?');
