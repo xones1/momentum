@@ -5,7 +5,7 @@
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import { CaretRight, DownloadSimple, UploadSimple } from '@phosphor-icons/react';
+import { CaretRight, DownloadSimple, LockSimple, UploadSimple } from '@phosphor-icons/react';
 import { useSettings, updateSettings, DEFAULT_ACCENT, DEFAULT_CATEGORY_COLORS } from '../../lib/settings';
 import { useLang, useToday, useWorkoutMap } from '../../lib/hooks';
 import { useUI } from '../../lib/ui';
@@ -17,6 +17,8 @@ import { fmtDate, fmtSetsTarget, itemName, workoutName } from '../../lib/format'
 import { CATEGORIES, type Lang, type Settings, type ThemeMode, type Weekday } from '../../lib/types';
 import { Button, Group, Page, PageHeader, Row, Segmented, SectionTitle, Stepper, Switch } from '../../components/ui';
 import { Sheet } from '../../components/Sheet';
+import { PassphraseSheet, SyncSection } from './SyncSection';
+import { decryptText, encryptText, type Envelope } from '../../lib/crypto';
 import s from './Settings.module.css';
 
 const ACCENTS = ['#FF5A1F', '#FF2D55', '#FFB020', '#2DB36B', '#2F7CF6', '#8E6CF0'];
@@ -34,6 +36,7 @@ export function SettingsPage() {
   const [timesOpen, setTimesOpen] = useState(false);
   const [restart, setRestart] = useState(false);
   const [restartDate, setRestartDate] = useState(today);
+  const [passSheet, setPassSheet] = useState<{ mode: 'export' } | { mode: 'import'; env: Envelope } | null>(null);
 
   if (!settings) return null;
   const set = (p: Partial<Settings>) => updateSettings(p);
@@ -54,19 +57,51 @@ export function SettingsPage() {
     toast(t('calendar.exportDone'));
   };
 
-  const exportJson = async () => {
-    const data = await exportBackup();
-    downloadFile(`momentum-backup-${today}.json`, JSON.stringify(data, null, 2), 'application/json');
+  const exportJson = async (passphrase?: string) => {
+    const data = JSON.stringify(await exportBackup(), null, passphrase ? undefined : 2);
+    if (passphrase) {
+      const env = await encryptText(data, passphrase);
+      downloadFile(`momentum-backup-${today}.enc.json`, JSON.stringify(env), 'application/json');
+    } else {
+      downloadFile(`momentum-backup-${today}.json`, data, 'application/json');
+    }
+  };
+
+  const applyBackup = async (data: BackupFile) => {
+    const n = await importBackup(data);
+    toast(t('settings.imported', { count: n }));
   };
 
   const importJson = async (file: File) => {
     try {
-      const data = JSON.parse(await file.text()) as BackupFile;
-      const n = await importBackup(data);
-      toast(t('settings.imported', { count: n }));
+      const data = JSON.parse(await file.text()) as BackupFile | Envelope;
+      // Verschlüsseltes Backup → erst nach der Passphrase fragen
+      if ('kdf' in data) setPassSheet({ mode: 'import', env: data });
+      else await applyBackup(data);
     } catch {
       toast(t('settings.importFailed'));
     }
+  };
+
+  const onPassphrase = async (pass: string): Promise<string | null> => {
+    if (passSheet?.mode === 'export') {
+      await exportJson(pass);
+      return null;
+    }
+    if (passSheet?.mode === 'import') {
+      let text: string;
+      try {
+        text = await decryptText(passSheet.env, pass);
+      } catch {
+        return t('settings.backupWrongPass');
+      }
+      try {
+        await applyBackup(JSON.parse(text) as BackupFile);
+      } catch {
+        toast(t('settings.importFailed'));
+      }
+    }
+    return null;
   };
 
   return (
@@ -172,9 +207,12 @@ export function SettingsPage() {
         <Row leading={<DownloadSimple size={20} />} title={<span style={{ color: 'var(--accent)' }}>{t('settings.exportNow')}</span>} onClick={exportIcs} />
       </Group>
 
+      <SyncSection />
+
       <SectionTitle>{t('settings.data')}</SectionTitle>
       <Group>
-        <Row leading={<DownloadSimple size={20} />} title={t('settings.backupExport')} onClick={exportJson} />
+        <Row leading={<DownloadSimple size={20} />} title={t('settings.backupExport')} onClick={() => exportJson()} />
+        <Row leading={<LockSimple size={20} />} title={t('settings.backupExportEnc')} onClick={() => setPassSheet({ mode: 'export' })} />
         <Row leading={<UploadSimple size={20} />} title={t('settings.backupImport')} onClick={() => fileRef.current?.click()} />
       </Group>
       <input ref={fileRef} type="file" accept="application/json,.json" hidden onChange={(e) => {
@@ -190,6 +228,16 @@ export function SettingsPage() {
         <Row title="Momentum" value={t('settings.version', { v: __APP_VERSION__ })} />
       </Group>
       <p className={s.tagline}>{t('app.tagline')}</p>
+
+      {passSheet && (
+        <PassphraseSheet
+          confirm={passSheet.mode === 'export'}
+          title={t(passSheet.mode === 'export' ? 'settings.backupExportEnc' : 'settings.backupImport')}
+          text={t(passSheet.mode === 'export' ? 'settings.backupEncText' : 'settings.backupDecText')}
+          onSubmit={onPassphrase}
+          onClose={() => setPassSheet(null)}
+        />
+      )}
 
       {timesOpen && <DefaultTimesSheet initial={settings.defaultTimes} onClose={() => setTimesOpen(false)} />}
 

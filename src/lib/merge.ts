@@ -12,8 +12,14 @@ export interface MergeResult<T> {
   changedLocal: T[];
 }
 
-/** Standard-Tie-Breaker: Tombstone gewinnt, sonst der lexikografisch größere JSON-Inhalt. */
+/**
+ * Standard-Tie-Breaker bei identischem `updatedAt`:
+ * 1. Geräte-ID (`updatedBy`, größere gewinnt) – so entscheiden alle Geräte gleich,
+ * 2. sonst gewinnt ein Tombstone,
+ * 3. sonst der lexikografisch größere JSON-Inhalt.
+ */
 export function defaultTieBreak<T extends SyncMeta>(a: T, b: T): T {
+  if (a.updatedBy && b.updatedBy && a.updatedBy !== b.updatedBy) return a.updatedBy > b.updatedBy ? a : b;
   if (!!a.deleted !== !!b.deleted) return a.deleted ? a : b;
   return JSON.stringify(a) >= JSON.stringify(b) ? a : b;
 }

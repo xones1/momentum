@@ -69,8 +69,11 @@ export function materializeSessions(
         planEntryId: e.id,
         order: e.order,
         status: 'planned',
-        createdAt: opts.now,
-        updatedAt: opts.now,
+        // Zeitstempel des Plan-Eintrags statt „jetzt“: So erzeugen alle Geräte
+        // denselben unberührten Termin, und jede echte Änderung (abhaken,
+        // verschieben …) ist beim Sync garantiert neuer und gewinnt.
+        createdAt: e.updatedAt,
+        updatedAt: e.updatedAt,
       });
     }
   }

@@ -59,6 +59,59 @@
   margin: var(--s5) 0;
 }
 
+/* ───────────── Sync ───────────── */
+.syncForm {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.syncForm :global(.caption) {
+  margin: 0 0 var(--s2);
+}
+
+.passRow {
+  display: flex;
+  gap: var(--s2);
+  align-items: center;
+}
+
+.passRow input {
+  flex: 1;
+}
+
+.eye {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  color: var(--text-2);
+}
+
+.syncError {
+  margin: 0;
+  padding: var(--s2) var(--s3);
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: var(--fs-sub);
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin { animation: none; }
+}
+
 @media (max-width: 420px) {
   .seg {
     min-width: 150px;

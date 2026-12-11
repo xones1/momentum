@@ -1,7 +1,7 @@
 /**
  * Alle schreibenden Aktionen der App an einer Stelle.
  */
-import { db, SYNC_TABLES } from './db';
+import { db, SYNC_TABLES, withRemoteWrites } from './db';
 import { addDaysISO, isoWeekday, nowISO, programWeek, todayISO, weekStartISO } from './dates';
 import { loadSettings, updateSettings } from './settings';
 import {
@@ -385,7 +385,7 @@ export async function exportBackup(): Promise<BackupFile> {
 export async function importBackup(file: BackupFile): Promise<number> {
   if (file?.app !== 'momentum' || !file.tables) throw new Error('invalid');
   let changed = 0;
-  await db.transaction('rw', SYNC_TABLES.map((t) => db.table(t)), async () => {
+  await withRemoteWrites(() => db.transaction('rw', SYNC_TABLES.map((t) => db.table(t)), async () => {
     for (const t of SYNC_TABLES) {
       const remote = (file.tables[t] ?? []) as { id: string; createdAt: string; updatedAt: string }[];
       const local = (await db.table(t).toArray()) as typeof remote;
@@ -393,7 +393,7 @@ export async function importBackup(file: BackupFile): Promise<number> {
       if (changedLocal.length) await db.table(t).bulkPut(changedLocal);
       changed += changedLocal.length;
     }
-  });
+  }));
   const current = await loadSettings();
   if (file.settings && (!current.onboarded || file.settings.updatedAt > current.updatedAt)) {
     await db.settings.put({ ...file.settings, deviceId: current.deviceId });

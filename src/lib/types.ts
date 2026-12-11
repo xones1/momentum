@@ -15,6 +15,8 @@ export interface SyncMeta {
   createdAt: string;
   updatedAt: string;
   deleted?: boolean;
+  /** Geräte-ID der letzten Änderung – Tie-Breaker beim Sync (wird automatisch gesetzt). */
+  updatedBy?: string;
 }
 
 export type Measure = 'reps' | 'time' | 'distance' | 'repsPerSide' | 'timePerSide';

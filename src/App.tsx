@@ -4,6 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { loadSettings, useSettings } from './lib/settings';
 import { applyTheme } from './lib/theme';
 import { ensureMaterialized } from './lib/actions';
+import { setWriterDevice } from './lib/db';
+import { startAutoSync } from './lib/sync';
 import { Sidebar, TabBar } from './components/Nav';
 import { ScopeDialog, ToastHost, UpdatePrompt } from './components/Overlays';
 import { SessionDetailSheet } from './components/SessionSheets';
@@ -30,7 +32,8 @@ export function App() {
   // Start: Einstellungen anlegen, Speicher dauerhaft anfordern, Termine erzeugen.
   useEffect(() => {
     (async () => {
-      await loadSettings();
+      const st = await loadSettings();
+      setWriterDevice(st.deviceId);
       try {
         await navigator.storage?.persist?.();
       } catch {
@@ -67,6 +70,8 @@ export function App() {
 }
 
 function MainApp() {
+  // Sync (falls eingerichtet): beim Start, beim Verlassen, alle 5 min, wenn wieder online
+  useEffect(() => startAutoSync(), []);
   return (
     <HashRouter>
       <Sidebar />
