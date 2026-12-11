@@ -1,0 +1,75 @@
+.wrap {
+  width: 100%;
+  border-radius: 14px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.pair {
+  display: flex;
+  height: 100%;
+}
+
+.pair > svg {
+  flex: 1;
+  min-width: 0;
+}
+
+.svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.body,
+.far {
+  fill: none;
+  stroke: var(--fig);
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.far {
+  opacity: 0.4;
+}
+
+.head {
+  fill: var(--fig);
+}
+
+.band {
+  stroke: var(--text-2);
+  stroke-width: 2;
+  stroke-dasharray: 5 3;
+  stroke-linecap: round;
+}
+
+.ground {
+  stroke: var(--text-3);
+  stroke-width: 2;
+}
+
+.mat {
+  fill: var(--surface);
+}
+
+.matSide {
+  fill: var(--text-3);
+  opacity: 0.5;
+}
+
+.prop {
+  fill: var(--surface);
+  stroke: var(--text-3);
+  stroke-width: 2;
+}
+
+.wallBack {
+  fill: var(--surface);
+  opacity: 0.6;
+}
+
+.anchor {
+  fill: var(--text-2);
+}

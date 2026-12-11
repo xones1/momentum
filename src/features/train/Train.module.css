@@ -287,3 +287,8 @@
 .exText {
   margin: 0;
 }
+
+.exFigure {
+  max-width: 320px;
+  margin: 0 auto var(--s3);
+}

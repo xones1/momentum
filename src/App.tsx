@@ -21,6 +21,7 @@ import { ExerciseEditor } from './features/workouts/ExerciseEditor';
 import { HistoryList } from './features/history/HistoryList';
 import { LogDetail } from './features/history/LogDetail';
 import { SettingsPage } from './features/settings/SettingsPage';
+import { AnimationGallery } from './features/settings/AnimationGallery';
 import { RulesPage } from './features/rules/RulesPage';
 import { ImportRoute } from './features/import/ImportPage';
 import { ImportHandoff } from './features/import/ImportHandoff';
@@ -94,6 +95,7 @@ function MainApp() {
           <Route path="/history" element={<HistoryList />} />
           <Route path="/history/:logId" element={<LogDetail />} />
           <Route path="/settings" element={<SettingsPage />} />
+          <Route path="/settings/animations" element={<AnimationGallery />} />
           <Route path="/rules" element={<RulesPage />} />
           <Route path="/import" element={<ImportRoute />} />
           <Route path="*" element={<Navigate to="/" replace />} />

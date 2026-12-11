@@ -225,6 +225,7 @@ export function SettingsPage() {
       <SectionTitle>{t('settings.info')}</SectionTitle>
       <Group>
         <Row title={t('settings.rules')} trailing={<CaretRight size={16} weight="bold" style={{ color: 'var(--text-3)' }} />} onClick={() => nav('/rules')} />
+        <Row title={t('figure.gallery')} trailing={<CaretRight size={16} weight="bold" style={{ color: 'var(--text-3)' }} />} onClick={() => nav('/settings/animations')} />
         <Row title="Momentum" value={t('settings.version', { v: __APP_VERSION__ })} />
       </Group>
       <p className={s.tagline}>{t('app.tagline')}</p>

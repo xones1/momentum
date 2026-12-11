@@ -26,6 +26,8 @@ import type { ActiveTraining, Exercise, Workout, WorkoutBlock, WorkoutItem } fro
 import { Button, CategoryIcon, Group, IconButton, ProgressBar, Row, Segmented, Switch, catColor } from '../../components/ui';
 import { Sheet, isSheetOpen } from '../../components/Sheet';
 import { ExerciseDetails } from './ExerciseDetails';
+import { ExerciseFigure } from '../../components/ExerciseFigure';
+import { animFor } from '../../data/poses';
 import { FinishFlow } from './FinishFlow';
 import { Ring } from './Ring';
 import s from './Active.module.css';
@@ -573,10 +575,13 @@ function GuidedPanel({
 }) {
   const { t } = useTranslation();
   const lang = useLang();
+  const anim = animFor(exercise?.id);
   const label = !job ? '' : job.kind === 'rest' ? t('train.restTimer') : job.kind === 'switch' ? t('train.switchSide') : job.kind === 'prep' ? t('train.getReady') : '';
   return (
     <div className={s.guided} style={{ ['--cat' as string]: catColor(workout.category) }}>
-      <CategoryIcon category={exercise?.category ?? workout.category} size={64} />
+      {anim && exercise && !allDone
+        ? <ExerciseFigure anim={anim} category={exercise.category} label={t('figure.label', { name })} className={s.guidedFigure} />
+        : <CategoryIcon category={exercise?.category ?? workout.category} size={64} />}
       <div className={s.guidedName}>{name}{side && !allDone ? ` · ${side === 'L' ? t('train.left') : t('train.right')}` : ''}</div>
       {item && !allDone && <div className="caption num">{fmtSetsTarget(item)}</div>}
       {exercise && !allDone && <p className={s.guidedCue}>{tr(exercise.cue, lang)}</p>}

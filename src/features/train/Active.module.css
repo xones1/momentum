@@ -459,3 +459,8 @@
   gap: var(--s3);
   margin-top: var(--s6);
 }
+
+.guidedFigure {
+  width: min(240px, 62vw);
+  margin-bottom: var(--s2);
+}

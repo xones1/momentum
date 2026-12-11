@@ -1,6 +1,5 @@
 /**
- * Übungsdetails: Ausführung, Tipps, Progression, Equipment.
- * (Die animierte Figur folgt in Phase 2 an dieser Stelle.)
+ * Übungsdetails: animierte Figur, Ausführung, Tipps, Progression, Equipment.
  */
 import { useTranslation } from 'react-i18next';
 import { useLiveQuery } from 'dexie-react-hooks';
@@ -9,6 +8,8 @@ import { useLang } from '../../lib/hooks';
 import { tr } from '../../lib/format';
 import type { Exercise } from '../../lib/types';
 import { CategoryIcon } from '../../components/ui';
+import { ExerciseFigure } from '../../components/ExerciseFigure';
+import { animFor } from '../../data/poses';
 import { Sheet } from '../../components/Sheet';
 import s from './Train.module.css';
 
@@ -16,8 +17,10 @@ export function ExerciseDetails({ exercise }: { exercise: Exercise }) {
   const { t } = useTranslation();
   const lang = useLang();
   const equipment = (exercise.equipment ?? []).filter((e) => e !== 'none');
+  const anim = animFor(exercise.id);
   return (
     <div className={s.exDetails}>
+      {anim && <ExerciseFigure anim={anim} category={exercise.category} label={t('figure.label', { name: tr(exercise.name, lang) })} className={s.exFigure} />}
       <p className={s.exCue}>{tr(exercise.cue, lang)}</p>
       {exercise.tips && exercise.tips.length > 0 && (
         <>

@@ -235,6 +235,14 @@ const de = {
     level: 'Kraul-Stufe {{level}}',
     tabWorkouts: 'Workouts', tabTrends: 'Trends', tabNutrition: 'Ernährung',
   },
+  figure: {
+    label: 'Animation: {{name}}',
+    gallery: 'Animationsvorschau',
+    galleryHint: 'Alle Übungsfiguren auf einen Blick. Tippe eine an, um sie groß zu sehen. Sieht eine Pose falsch aus? Melde sie mit dem Namen der Übung, dann korrigiere ich sie.',
+    speed: 'Geschwindigkeit',
+    open: '{{name}} groß anzeigen',
+    reportHint: 'Pose-ID für Korrekturen: {{id}}',
+  },
   import: {
     titleHealth: 'Aus Apple Health übernehmen',
     titleManual: 'Lauf/Schwimmen eintragen',

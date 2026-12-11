@@ -237,6 +237,14 @@ const en: Resources = {
     level: 'Freestyle level {{level}}',
     tabWorkouts: 'Workouts', tabTrends: 'Trends', tabNutrition: 'Nutrition',
   },
+  figure: {
+    label: 'Animation: {{name}}',
+    gallery: 'Animation preview',
+    galleryHint: 'All exercise figures at a glance. Tap one to see it large. Does a pose look wrong? Report it with the exercise name so it can be fixed.',
+    speed: 'Speed',
+    open: 'Show {{name}} large',
+    reportHint: 'Pose ID for corrections: {{id}}',
+  },
   import: {
     titleHealth: 'Import from Apple Health',
     titleManual: 'Log run/swim',
