@@ -1,0 +1,141 @@
+/* ───────────── Ernährungskarte ───────────── */
+.card {
+  background: var(--surface);
+  border-radius: var(--r-card);
+  padding: var(--s4);
+  margin: var(--s4) 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+
+.plain {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+.tipsBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  font-size: var(--fs-sub);
+  color: var(--accent);
+}
+
+.caretOpen {
+  transform: rotate(180deg);
+}
+
+.tips {
+  margin: 0;
+  padding: var(--s3) var(--s3) var(--s3) calc(var(--s3) + 14px);
+  border-radius: 12px;
+  background: var(--surface-2);
+  font-size: var(--fs-sub);
+  color: var(--text-2);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.toggles {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: var(--s2);
+}
+
+.toggle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 72px;
+  padding: 10px 6px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.2;
+  hyphens: auto;
+  transition: background-color var(--dur), color var(--dur);
+}
+
+.check {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--text-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.toggleOn {
+  background: color-mix(in srgb, var(--success) 18%, var(--surface-2));
+}
+
+.toggleOn .check {
+  background: var(--success);
+  border-color: var(--success);
+  color: var(--on-success);
+}
+
+.line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s3);
+  font-size: var(--fs-sub);
+}
+
+.overall {
+  display: flex;
+  gap: 4px;
+}
+
+.overallBtn {
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  font-size: var(--fs-sub);
+  font-weight: 600;
+  transition: background-color var(--dur), color var(--dur);
+}
+
+.overallOn {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.note {
+  font-size: var(--fs-sub);
+}
+
+/* ───────────── Liste im Verlauf ───────────── */
+.dayIcons {
+  display: flex;
+  gap: 4px;
+  color: var(--success);
+}

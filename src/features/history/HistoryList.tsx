@@ -3,7 +3,7 @@
  */
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { ClockCounterClockwise } from '@phosphor-icons/react';
 import { useAllSessions, useLang, useLogs, useWorkoutMap } from '../../lib/hooks';
 import { useSettings } from '../../lib/settings';
@@ -11,10 +11,42 @@ import { weekStartISO } from '../../lib/dates';
 import { countableSessions, weekStat } from '../../lib/stats';
 import { fmtDate, fmtDistance, fmtPace, workoutName } from '../../lib/format';
 import type { WorkoutLog } from '../../lib/types';
-import { CategoryIcon, Empty, Group, Page, PageHeader, Row } from '../../components/ui';
+import { CategoryIcon, Empty, Group, Page, PageHeader, Row, Segmented } from '../../components/ui';
+import { NutritionList } from '../nutrition/NutritionList';
+import { TrendsView } from '../trends/TrendsView';
 import s from './History.module.css';
 
+type HistoryTab = 'workouts' | 'trends' | 'nutrition';
+
+/** Tab "Verlauf" mit Segment Workouts · Trends · Ernährung (Abschnitt 11.1). */
 export function HistoryList() {
+  const { t } = useTranslation();
+  const [params, setParams] = useSearchParams();
+  const raw = params.get('tab');
+  const tab: HistoryTab = raw === 'trends' || raw === 'nutrition' ? raw : 'workouts';
+  return (
+    <Page>
+      <PageHeader title={t('history.title')} />
+      <div className={s.segment}>
+        <Segmented<HistoryTab>
+          value={tab}
+          label={t('history.title')}
+          options={[
+            { value: 'workouts', label: t('history.tabWorkouts') },
+            { value: 'trends', label: t('history.tabTrends') },
+            { value: 'nutrition', label: t('history.tabNutrition') },
+          ]}
+          onChange={(v) => setParams(v === 'workouts' ? {} : { tab: v }, { replace: true })}
+        />
+      </div>
+      {tab === 'workouts' && <WorkoutHistory />}
+      {tab === 'trends' && <TrendsView />}
+      {tab === 'nutrition' && <NutritionList />}
+    </Page>
+  );
+}
+
+function WorkoutHistory() {
   const { t } = useTranslation();
   const lang = useLang();
   const nav = useNavigate();
@@ -38,8 +70,7 @@ export function HistoryList() {
   if (!settings || !logs || !sessions) return null;
 
   return (
-    <Page>
-      <PageHeader title={t('history.title')} />
+    <>
       {weeks.length === 0 && <Empty icon={<ClockCounterClockwise size={40} />}>{t('history.empty')}</Empty>}
       {weeks.map(([ws, list]) => {
         const st = weekStat(countableSessions(sessions, workouts), ws, settings.quotaGoal, settings.pauseWeeks);
@@ -79,6 +110,6 @@ export function HistoryList() {
           </section>
         );
       })}
-    </Page>
+    </>
   );
 }

@@ -1,3 +1,7 @@
+.segment {
+  margin-bottom: var(--s4);
+}
+
 /* ───────────── Liste ───────────── */
 .week {
   margin-bottom: var(--s5);

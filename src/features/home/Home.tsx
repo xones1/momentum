@@ -15,6 +15,8 @@ import { resolveFor, setSwimLevel } from '../../lib/actions';
 import { fmtDate, fmtDuration, fmtLongDay, workoutName } from '../../lib/format';
 import { Button, CategoryIcon, IconButton, Page, PageHeader, ProgressBar, catColor } from '../../components/ui';
 import { TimeGrid, sortSessions } from '../calendar/TimeGrid';
+import { isTrainingDay } from '../../lib/nutrition';
+import { NutritionCard } from '../nutrition/NutritionCard';
 import s from './Home.module.css';
 
 export function Home() {
@@ -234,6 +236,8 @@ export function Home() {
           })}
         </section>
       )}
+
+      <NutritionCard date={today} trainingDay={isTrainingDay(live, workouts, today)} />
 
       <Link to="/rules" className={s.rulesLink}>
         {t('home.rules')}
